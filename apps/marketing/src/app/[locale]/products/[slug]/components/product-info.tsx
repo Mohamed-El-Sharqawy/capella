@@ -1,6 +1,5 @@
 import {
   Truck,
-  ShieldCheck,
   Gift,
   Phone
 } from "lucide-react";
@@ -108,7 +107,6 @@ export function ProductInfo({
 
   const benefits = [
     { icon: <Truck className="h-4 w-4" />, text: t("freeShipping") },
-    { icon: <ShieldCheck className="h-4 w-4" />, text: t("authenticityCard") },
     { icon: <Gift className="h-4 w-4" />, text: t("giftWrapping") },
   ];
 
