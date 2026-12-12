@@ -5,17 +5,10 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Product, ProductVariant } from "@ecommerce/shared-types";
-import { Accordion, AccordionItem, Checkbox, SocialShare, RichTextContent, BnplPromo } from "@/components/ui";
+import { Accordion, AccordionItem, SocialShare, RichTextContent, BnplPromo } from "@/components/ui";
 import type { UniqueColor, UniqueSize, SizeAvailability } from "../types";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SoldOutSlash } from "@/components/ui/sold-out-slash";
-import {
-  getGiftCard,
-  saveGiftCard,
-  GIFT_MESSAGE_MAX_LENGTH,
-  type GiftCardState,
-} from "@/lib/gift-card";
 
 /** Show an "Only N left" hint at or below this many units. */
 const LOW_STOCK_THRESHOLD = 3;
@@ -87,17 +80,6 @@ export function ProductInfo({
   const isArabic = locale === "ar";
   const isSoldOut = !selectedVariant || availableStock <= 0;
 
-  // Gift card option (order-level). Read from the persisted store after mount
-  // so the choice carries to checkout (and between product pages).
-  const [giftCard, setGiftCard] = useState<GiftCardState>({ enabled: false, message: "" });
-  useEffect(() => {
-    setGiftCard(getGiftCard());
-  }, []);
-
-  const updateGiftCard = (next: GiftCardState) => {
-    setGiftCard(next);
-    saveGiftCard(next);
-  };
 
   const composition = [
     product.material?.[isArabic ? 'nameAr' : 'nameEn'],
@@ -124,40 +106,6 @@ export function ProductInfo({
           <span className="text-lg md:text-xl font-medium">AED {price.toLocaleString()}</span>
         </div>
         <BnplPromo price={price} locale={locale} source="product" className="pt-1" />
-      </div>
-
-      {/* Gift Toggle */}
-      <div className="py-4 border-t border-gray-100">
-        <Checkbox
-          id="gift-message"
-          label={t("addGiftMessage")}
-          checked={giftCard.enabled}
-          onChange={(checked) => updateGiftCard({ ...giftCard, enabled: checked })}
-        />
-        {giftCard.enabled && (
-          <div className="mt-3 space-y-1">
-            <textarea
-              value={giftCard.message}
-              onChange={(e) =>
-                updateGiftCard({
-                  enabled: giftCard.enabled,
-                  message: e.target.value.slice(0, GIFT_MESSAGE_MAX_LENGTH),
-                })
-              }
-              maxLength={GIFT_MESSAGE_MAX_LENGTH}
-              rows={3}
-              dir={isArabic ? "rtl" : "ltr"}
-              placeholder={t("giftMessagePlaceholder")}
-              aria-label={t("addGiftMessage")}
-              className="w-full border border-gray-200 rounded-md p-3 text-sm font-light resize-none focus:outline-none focus:ring-1 focus:ring-black focus:border-black placeholder:text-gray-400"
-            />
-            <div className="flex justify-end">
-              <span className="text-[10px] text-gray-400 tabular-nums" aria-live="polite">
-                {t("giftMessageCounter", { count: giftCard.message.length })}
-              </span>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Main Actions */}
