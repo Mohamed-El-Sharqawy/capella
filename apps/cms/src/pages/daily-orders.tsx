@@ -381,10 +381,13 @@ export function DailyOrdersPage() {
                       </div>
                     )}
 
-                    {od.giftMessage && (
+                    {(od.giftCard || od.giftMessage) && (
                       <div className="rounded-lg border p-4">
-                        <h3 className="font-semibold mb-2 flex items-center gap-2"><Gift className="h-4 w-4" /> Gift Card Message</h3>
-                        <p className="text-sm text-muted-foreground">{od.giftMessage}</p>
+                        <h3 className="font-semibold mb-2 flex items-center gap-2"><Gift className="h-4 w-4" /> Gift Card</h3>
+                        <p className="text-sm text-muted-foreground">Include a blank gift card with this order.</p>
+                        {od.giftMessage && (
+                          <p className="text-sm text-muted-foreground mt-1">Message: {od.giftMessage}</p>
+                        )}
                       </div>
                     )}
 

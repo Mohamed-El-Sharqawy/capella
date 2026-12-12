@@ -12,6 +12,7 @@ import { savePendingPurchase } from "@/lib/analytics";
 import { getOutOfStockIssues } from "@/lib/stock";
 import type { CheckoutFormState, CheckoutItem } from "../types";
 import { DEFAULT_COUNTRY, DEFAULT_ZIP_CODE, getShippingCost } from "../constants";
+import { getGiftCard, clearGiftCard } from "@/lib/gift-card";
 
 interface CouponData {
   id: string;
@@ -89,6 +90,8 @@ export function useCheckoutSubmit({
         note: formState.notes,
         fbp: getFbp(),
         fbc: getFbc(),
+        // Gift card (order-level option: pack a blank gift card)
+        ...(getGiftCard().enabled ? { giftCard: true } : {}),
         // Coupon data
         ...(appliedCoupon ? {
           couponCode: appliedCoupon.code,
@@ -170,6 +173,8 @@ export function useCheckoutSubmit({
       if (!isBuyNow) {
         clearCart();
       }
+      // The gift card option was consumed by this order.
+      clearGiftCard();
 
       // Trigger order success callback (e.g., to refetch orders)
       if (onOrderSuccess) {

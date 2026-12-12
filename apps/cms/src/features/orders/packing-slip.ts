@@ -83,9 +83,12 @@ function buildPackingSlipHtml(order: Order): string {
     ? `<div class="note"><b>Note:</b> ${esc(order.note)}</div>`
     : "";
 
-  const giftHtml = order.giftMessage
-    ? `<div class="note"><b>Gift card message:</b> ${esc(order.giftMessage)}</div>`
-    : "";
+  const giftHtml =
+    order.giftCard || order.giftMessage
+      ? `<div class="note"><b>Gift card:</b> include a blank gift card${
+          order.giftMessage ? ` (message: ${esc(order.giftMessage)})` : ""
+        }</div>`
+      : "";
 
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8" />

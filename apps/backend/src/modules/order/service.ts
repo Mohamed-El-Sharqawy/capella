@@ -258,6 +258,7 @@ export abstract class OrderService {
           shippingCountry: body.shippingCountry,
           shippingPhone: body.shippingPhone,
           note: body.note,
+          giftCard: !!body.giftCard,
           giftMessage: body.giftCard ? (body.giftMessage?.trim() || null) : null,
           fbp: body.fbp || null,
           fbc: body.fbc || null,
@@ -307,6 +308,7 @@ export abstract class OrderService {
           phone: body.shippingPhone || undefined,
         },
         note: body.note || undefined,
+        giftCard: order.giftCard || !!order.giftMessage,
         giftMessage: order.giftMessage || undefined,
       };
 

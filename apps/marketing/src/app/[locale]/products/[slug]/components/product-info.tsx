@@ -5,10 +5,13 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Product, ProductVariant } from "@ecommerce/shared-types";
-import { Accordion, AccordionItem, SocialShare, RichTextContent, BnplPromo } from "@/components/ui";
+import { Accordion, AccordionItem, Checkbox, SocialShare, RichTextContent, BnplPromo } from "@/components/ui";
 import type { UniqueColor, UniqueSize, SizeAvailability } from "../types";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SoldOutSlash } from "@/components/ui/sold-out-slash";
+
+import { getGiftCard, saveGiftCard, type GiftCardState } from "@/lib/gift-card";
 
 /** Show an "Only N left" hint at or below this many units. */
 const LOW_STOCK_THRESHOLD = 3;
@@ -80,6 +83,18 @@ export function ProductInfo({
   const isArabic = locale === "ar";
   const isSoldOut = !selectedVariant || availableStock <= 0;
 
+  // Gift card option (order-level, blank card). Read from the persisted store
+  // after mount so the choice carries to checkout (and between product pages).
+  const [giftCard, setGiftCard] = useState<GiftCardState>({ enabled: false });
+  useEffect(() => {
+    setGiftCard(getGiftCard());
+  }, []);
+
+  const updateGiftCard = (next: GiftCardState) => {
+    setGiftCard(next);
+    saveGiftCard(next);
+  };
+
 
   const composition = [
     product.material?.[isArabic ? 'nameAr' : 'nameEn'],
@@ -106,6 +121,19 @@ export function ProductInfo({
           <span className="text-lg md:text-xl font-medium">AED {price.toLocaleString()}</span>
         </div>
         <BnplPromo price={price} locale={locale} source="product" className="pt-1" />
+      </div>
+
+      {/* Gift Card Toggle */}
+      <div className="py-4 border-t border-gray-100 space-y-2">
+        <Checkbox
+          id="gift-card"
+          label={t("addGiftCard")}
+          checked={giftCard.enabled}
+          onChange={(checked) => updateGiftCard({ enabled: checked })}
+        />
+        {giftCard.enabled && (
+          <p className="text-xs text-gray-500 font-light">{t("giftCardHint")}</p>
+        )}
       </div>
 
       {/* Main Actions */}

@@ -62,7 +62,9 @@ model Order {
   shippingPhone     String?
 
   note  String? @db.Text
-  // Gift card message chosen at checkout (trimmed; null when no gift card)
+  // Customer asked for a blank gift card to be packed with the order
+  giftCard    Boolean @default(false)
+  // Legacy: gift card message from older orders (no longer collected)
   giftMessage String? @db.Text
   fbp   String?
   fbc   String?

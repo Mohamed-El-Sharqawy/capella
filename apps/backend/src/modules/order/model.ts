@@ -29,8 +29,8 @@ export const OrderModel = {
     // record (see OrderService.create). Client-supplied discount amounts are
     // never trusted.
     couponCode: t.Optional(t.String()),
-    // Gift card (order-level option). When giftCard is true a non-empty
-    // giftMessage is required (validated in the route handlers).
+    // Gift card (order-level option): pack a blank gift card with the order.
+    // giftMessage is legacy and optional (older clients may still send it).
     giftCard: t.Optional(t.Boolean()),
     giftMessage: t.Optional(t.String({ maxLength: 300 })),
     fbp: t.Optional(t.String()),

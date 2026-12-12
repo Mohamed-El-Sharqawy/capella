@@ -185,6 +185,7 @@ export abstract class PaymentService {
           shippingPhone: shippingData.shippingPhone,
           addressId: shippingData.addressId,
           note: shippingData.note,
+          giftCard: !!body.giftCard,
           giftMessage: body.giftCard ? (body.giftMessage?.trim() || null) : null,
           fbp: (shippingData as any).fbp || null,
           fbc: (shippingData as any).fbc || null,
@@ -406,6 +407,7 @@ export abstract class PaymentService {
           phone: order.shippingPhone || undefined,
         },
         note: order.note || undefined,
+        giftCard: order.giftCard || !!order.giftMessage,
         giftMessage: order.giftMessage || undefined,
       };
 

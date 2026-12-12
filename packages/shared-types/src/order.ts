@@ -65,6 +65,7 @@ export interface Order {
   shippingPhone?: string | null;
   note?: string | null;
   /** Gift card message (order-level option; null when no gift card). */
+  giftCard?: boolean;
   giftMessage?: string | null;
   items: OrderItem[];
   createdAt: Date;

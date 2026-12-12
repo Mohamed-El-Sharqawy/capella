@@ -96,7 +96,9 @@ export interface OrderEmailData {
     phone?: string;
   };
   note?: string;
-  /** Gift card message chosen at checkout (order-level option). */
+  /** Customer asked for a blank gift card to be packed with the order. */
+  giftCard?: boolean;
+  /** Legacy gift card message (older orders only). */
   giftMessage?: string;
 }
 
@@ -178,6 +180,7 @@ function buildOwnerOrderHtml(data: OrderEmailData): string {
 
     ${data.note ? `<h3>Customer Note</h3><p>${data.note}</p>` : ""}
 
+    ${data.giftCard ? `<h3>Gift Card</h3><p style="background:#fff7e6;border:1px solid #f5c26b;padding:12px;border-radius:6px;"><strong>Yes &mdash; include a blank gift card with this order.</strong></p>` : ""}
     ${data.giftMessage ? `<h3>Gift Card Message</h3><p>${data.giftMessage}</p>` : ""}
 
     <p style="margin-top:20px;font-size:13px;color:#888;">Contact: capellaaae@hotmail.com &bull; +971 52 451 4147</p>
@@ -248,6 +251,7 @@ function buildCustomerOrderHtml(data: OrderEmailData): string {
 
     ${data.note ? `<h3>Note</h3><p style="background:#fff;padding:12px;border-radius:6px;">${data.note}</p>` : ""}
 
+    ${data.giftCard ? `<h3 style="margin-top:24px;">Gift Card</h3><p style="background:#fff;padding:12px;border-radius:6px;">A blank gift card will be included with your order.</p>` : ""}
     ${data.giftMessage ? `<h3 style="margin-top:24px;">Gift Card Message</h3><p style="background:#fff;padding:12px;border-radius:6px;">${data.giftMessage}</p>` : ""}
   </div>
 
